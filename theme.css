@@ -23,12 +23,12 @@ body {
 .footer .brand .brandMark { width: 29px; height: 29px; flex-basis: 29px; }
 .footer .brand .brandUp { width: 12px; height: 16px; flex-basis: 12px; }
 .nav, .top { background: #F4F7FBF2; border-color: #DCE6EE; }
-.hero {
+.homePage .hero {
   background: radial-gradient(ellipse at 87% 49%, #CBEFE5 0, transparent 43%),
     radial-gradient(ellipse at 5% 100%, #E0F4EF 0, transparent 35%),
     linear-gradient(180deg, #F4F7FB, #EAF2F7);
 }
-.hero h1 span { color: #176D62; }
+.homePage .hero h1 span { color: #176D62; }
 .eyebrow { background: #DDF3ED; color: #145E50; }
 .orb { background: linear-gradient(145deg, #C7E8E1, #EAF6F3 58%, #D2E3EF); }
 .orbit { border-color: #81B9AF; }
@@ -93,4 +93,105 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .art .float, .core::after { animation: none; }
   .core::after { display: none; }
+}
+
+.homePage { background: #F4F7FB; }
+.ambientBackground {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.ambientBackground span {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: .65;
+  will-change: transform;
+}
+.ambientBackground span:nth-child(1) {
+  width: clamp(360px, 57vw, 850px);
+  left: -16vw;
+  top: -24vh;
+  background: radial-gradient(circle, #2DD4A75C 0%, #2DD4A72E 42%, transparent 72%);
+  animation: driftOne 28s ease-in-out infinite alternate;
+}
+.ambientBackground span:nth-child(2) {
+  width: clamp(400px, 62vw, 920px);
+  right: -20vw;
+  top: 22vh;
+  background: radial-gradient(circle, #2DD4A752 0%, #55D9B52B 45%, transparent 72%);
+  animation: driftTwo 34s ease-in-out -8s infinite alternate;
+}
+.ambientBackground span:nth-child(3) {
+  width: clamp(300px, 45vw, 680px);
+  left: 21vw;
+  bottom: -34vh;
+  background: radial-gradient(circle, #2DD4A745 0%, #2DD4A724 45%, transparent 72%);
+  animation: driftThree 39s ease-in-out -15s infinite alternate;
+}
+.homePage > main, .homePage > .footer { position: relative; z-index: 1; }
+.homePage .hero {
+  background: linear-gradient(180deg, #F4F7FB38, #EAF2F74D);
+}
+.homePage .path { background: #E0F2EFA8; }
+.homePage .section:not(.path) { background: #F4F7FB80; }
+.homePage .cta { background: #D5F2E9CC; }
+@keyframes driftOne {
+  to { transform: translate3d(42vw, 39vh, 0); }
+}
+@keyframes driftTwo {
+  to { transform: translate3d(-39vw, -29vh, 0); }
+}
+@keyframes driftThree {
+  to { transform: translate3d(25vw, -35vh, 0); }
+}
+@media (max-width: 700px) {
+  .ambientBackground span { filter: blur(32px); opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambientBackground span { animation: none; will-change: auto; }
+}
+
+.laboratoryPage {
+  background: radial-gradient(ellipse at 90% 0%, #E1F0EC, transparent 38%), #F4F7FB;
+}
+.laboratoryPage .hero .subtitle { color: #305C6B; }
+.laboratoryPage .freeBadge,
+.laboratoryPage .badge.gold {
+  background: #E7F2EF;
+  color: #285F53;
+  border-color: #CFE3DD;
+}
+.laboratoryPage .category,
+.laboratoryPage .challengeCard,
+.laboratoryPage .infoCard,
+.laboratoryPage .taskCard,
+.laboratoryPage .feedbackCard {
+  background: #FAFCFE;
+  border-color: #D7E3EA;
+}
+.laboratoryPage .category:hover,
+.laboratoryPage .challengeCard:hover {
+  border-color: #82B7A9;
+}
+.laboratoryPage .detailHead {
+  background: linear-gradient(120deg, #E5F1EE, #EFF4F8);
+  border-color: #D4E3E4;
+}
+.laboratoryPage .reflection,
+.laboratoryPage .sortItem {
+  background: #EAF1F4;
+  border-color: #D7E3EA;
+}
+.laboratoryPage .progress span {
+  background: linear-gradient(90deg, #185577, #4DAF97);
+}
+.laboratoryPage .choice.active {
+  background: #E7F2EF;
+  border-color: #599B88;
+  box-shadow: 0 0 0 2px #599B8820;
 }
