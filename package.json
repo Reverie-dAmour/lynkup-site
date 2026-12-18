@@ -1,0 +1,12 @@
+{
+  "name": "lynkup-site",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio LYnKUP con API segura para LYN AI",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/server.mjs",
+    "test": "node --test"
+  }
+}
