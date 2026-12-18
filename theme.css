@@ -11,7 +11,11 @@
   --gold: #2DD4A7;
 }
 
-body { background: var(--paper); }
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(ellipse at 90% 0%, #DDF5EE 0, transparent 38%);
+  background-repeat: no-repeat;
+}
 .brand { gap: 9px; }
 .brand .brandMark { width: 36px; height: 36px; flex: 0 0 36px; }
 .brandName { display: inline-flex; align-items: center; gap: 2px; }
@@ -20,7 +24,8 @@ body { background: var(--paper); }
 .footer .brand .brandUp { width: 12px; height: 16px; flex-basis: 12px; }
 .nav, .top { background: #F4F7FBF2; border-color: #DCE6EE; }
 .hero {
-  background: radial-gradient(ellipse at 87% 49%, #DDF3ED 0, transparent 39%),
+  background: radial-gradient(ellipse at 87% 49%, #CBEFE5 0, transparent 43%),
+    radial-gradient(ellipse at 5% 100%, #E0F4EF 0, transparent 35%),
     linear-gradient(180deg, #F4F7FB, #EAF2F7);
 }
 .hero h1 span { color: #176D62; }
@@ -32,9 +37,19 @@ body { background: var(--paper); }
 .core .brandMark { width: 95px; height: 95px; }
 .float, .card { background: #F9FBFD; border-color: #DCE6EE; }
 .pill { background: #DDF3ED; color: #14634F; }
-.path { background: #E5EEF3; }
-.cta { background: #DDF3ED; }
-.primary, .navcta, .lyn { background-color: #102847; }
+.path { background: linear-gradient(135deg, #E0F2EF, #EAF3F5); }
+.section:not(.path) { background: linear-gradient(160deg, #F4F7FB, #E9F6F3); }
+.cta { background: #D5F2E9; }
+.primary, .navcta { background-color: #102847; }
+.lyn { background: #2DD4A7; color: #102847; }
+.lyn h2 { color: #102847; }
+.lyn p { color: #17483F; }
+.lyn .kicker { color: #145747; }
+.lyn:after {
+  border-color: #10284722;
+  box-shadow: 0 0 0 42px #1028470C, 0 0 0 90px #10284708;
+}
+.lynIcon { background: #E0F7F0; }
 .top { border-bottom-color: #DCE6EE; }
 .bar, .areaFill { background: linear-gradient(90deg, #102847, #2DD4A7); }
 .countValue { font-variant-numeric: tabular-nums; }
@@ -48,4 +63,34 @@ body { background: var(--paper); }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.art .float {
+  animation: cardArrive 600ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.art .f1 { animation-delay: 100ms; }
+.art .f2 { animation-delay: 230ms; }
+.art .f3 { animation-delay: 360ms; }
+.core { overflow: hidden; }
+.core::after {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 39%, #FFFFFF12 46%, #FFFFFF44 50%, #FFFFFF12 54%, transparent 61%);
+  animation: logoShine 1100ms 350ms ease-out both;
+}
+@keyframes cardArrive {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes logoShine {
+  0% { opacity: 0; transform: translateX(-80%); }
+  20% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(80%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art .float, .core::after { animation: none; }
+  .core::after { display: none; }
 }
